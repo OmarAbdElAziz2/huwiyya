@@ -114,7 +114,10 @@ section[id],div[id="top"]{scroll-margin-block-start:calc(var(--nav-h) + 18px)}
 @keyframes drop{0%,100%{opacity:.2;transform:scaleY(.5);transform-origin:top}45%{opacity:1;transform:scaleY(1);transform-origin:top}}
 
 /* ---------- 3D stage ---------- */
-.stage{position:relative;perspective:1200px;perspective-origin:50% 46%;aspect-ratio:1/1.06;width:100%;max-width:600px;margin-inline:auto}
+.stage{position:relative;perspective:1200px;perspective-origin:50% 46%;aspect-ratio:1/1.06;width:100%;max-width:600px;margin-inline:auto;container-type:inline-size}
+/* when the stage itself is narrow (the English hero column squeezes it) drop the two
+   decorative layers, the same way the phone layout does, so the cards are not buried */
+@container (max-width:400px){.layer--word,.layer--back{display:none}}
 .stage__inner{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .layer{position:absolute;transform-style:preserve-3d;will-change:transform}
 .layer--back{inset:10% 12% 8%;transform:translateZ(-170px)}
