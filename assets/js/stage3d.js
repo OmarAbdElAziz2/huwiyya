@@ -83,20 +83,22 @@ export async function createStage(canvas, opts) {
     group.add(m);
     return m;
   }
-  const shA = shadow(1.70, 2.12, [-1.05, -0.05, 0.50]);
-  const shB = shadow(1.55, 1.94, [0.95, 0.22, 0.00]);
+  const shA = shadow(1.70, 2.12, [1.05, -0.05, 0.50]);
+  const shB = shadow(1.55, 1.94, [-0.95, 0.22, 0.00]);
 
-  const cardA = plane('./assets/photos/sadu-400.webp', 1.70, 2.12, [-1.05, -0.05, 0.50], [0.02, 0.34, -0.05]);
-  const cardB = plane('./assets/photos/dar-najd-400.webp', 1.55, 1.94, [0.95, 0.22, 0.00], [-0.02, -0.36, 0.04]);
+  const cardA = plane('./assets/photos/sadu-400.webp', 1.70, 2.12, [1.05, -0.05, 0.50], [0.02, -0.34, -0.05]);
+  const cardB = plane('./assets/photos/dar-najd-400.webp', 1.55, 1.94, [-0.95, 0.22, 0.00], [-0.02, 0.36, 0.04]);
 
   // the sun disc, flat, behind the cards
   const sunGeo = new THREE.CircleGeometry(0.92, 48);
   const sunMat = new THREE.MeshBasicMaterial({ color: 0xf2a377, transparent: true, opacity: 0.92 });
   const sun = new THREE.Mesh(sunGeo, sunMat);
-  sun.position.set(0.30, 1.30, -1.45);
+  sun.position.set(-0.30, 1.30, -1.45);
   group.add(sun);
 
-  group.position.y = -0.12;
+  // match the poster card scale so the 3D does not visibly shrink the art when it takes over
+  group.scale.set(1.14, 1.14, 1);
+  group.position.y = -0.16;
 
   /* ---- motion ---- */
   let raf = null;
@@ -133,7 +135,7 @@ export async function createStage(canvas, opts) {
     cardA.rotation.z = -0.045 + Math.sin(t * 0.4) * 0.012;
     cardB.rotation.z = 0.035 + Math.cos(t * 0.45) * 0.012;
 
-    sun.position.x = 0.30 + Math.sin(t * 0.35) * 0.04;
+    sun.position.x = -0.30 + Math.sin(t * 0.35) * 0.04;
 
     renderer.render(scene, camera);
     frameMs += performance.now() - start;

@@ -6,7 +6,7 @@ Machine-readable copy: `assets/photos/manifest.json`.
 
 | Project | File | Photographer | Source page |
 | --- | --- | --- | --- |
-| دار نجد | dar-najd | Radosław Botev — CC BY 3.0 pl | https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(9).jpg |
+| دار نجد | dar-najd | xiquinhosilva — CC BY 2.0 | https://commons.wikimedia.org/wiki/File:At-Turaif_District.jpg |
 | سدو | sadu | Emmanuel Black | https://unsplash.com/photos/person-in-traditional-clothing-on-dunes-4knETagiyfw |
 | قِدر | qidr | Amanuel Kebede | https://unsplash.com/photos/pouring-coffee-from-a-traditional-jug-into-a-cup-v-NdnkoKEQs |
 | مرقاب | mirqab | NIR HIMI | https://unsplash.com/photos/rock-arch-framing-desert-mountains-under-a-blue-sky-tlstiEIJxLY |
@@ -18,7 +18,7 @@ self-hosted and subset to the glyphs this site uses.
 
 ## Licences
 
-- **CC BY 3.0 pl** (دار نجد, Radosław Botev, Wikimedia Commons): reuse and
+- **CC BY 2.0** (دار نجد, xiquinhosilva, Wikimedia Commons): reuse and
   adaptation allowed, including commercially, with credit to the author and a
   link to the licence. Credit is in the site footer and in this file.
 - **Unsplash License** (the other five): free for commercial and
