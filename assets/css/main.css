@@ -359,7 +359,7 @@ html:not(.js) .reveal{opacity:1;transform:none}
 @media (max-width:620px){
   :root{--nav-h:64px}
   .hero{padding-block-start:calc(var(--nav-h) + 20px)}
-  .hero__stats{flex-wrap:wrap;gap:18px 30px}
+  .hero__stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px}
   .hero__title{font-size:clamp(2.15rem,10.4vw,3rem)}
   .hero__title em{white-space:normal}
   .form{grid-template-columns:1fr}
