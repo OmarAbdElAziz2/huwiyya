@@ -144,6 +144,30 @@
   }
 
 
+  /* ---------------- scroll cue ----------------
+   * The cue sits on the bottom edge of the first screen. When the hero's own
+   * content reaches that line (a tall headline in one language), there is
+   * already something below the fold, so the cue steps out of the way. */
+  var cue = document.querySelector('.scroll-hint');
+  function fitCue() {
+    if (!cue) return;
+    cue.classList.remove('is-hidden');
+    if (window.innerWidth < 901) return;
+    var r = cue.getBoundingClientRect();
+    var hit = ['.hero__title', '.hero__lede', '.hero__cta', '.hero__stats'].some(function (sel) {
+      var el = document.querySelector(sel);
+      if (!el) return false;
+      var b = el.getBoundingClientRect();
+      return !(b.right <= r.left || r.right <= b.left || b.bottom <= r.top || r.bottom <= b.top);
+    });
+    if (hit) cue.classList.add('is-hidden');
+  }
+  window.addEventListener('load', fitCue);
+  window.addEventListener('resize', fitCue, { passive: true });
+  var langBtn = document.getElementById('langBtn');
+  if (langBtn) langBtn.addEventListener('click', function () { setTimeout(fitCue, 60); });
+  fitCue();
+
   /* ---------------- case modal ---------------- */
   var CASES = {
     'dar-najd': {
