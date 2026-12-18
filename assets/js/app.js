@@ -113,7 +113,7 @@
   /* ---------------- case modal ---------------- */
   var CASES = {
     'dar-najd': {
-      art: './assets/art/dar-najd.svg',
+      art: 'dar-najd',
       palette: ['#0F6E63', '#0A4A43', '#F2A377', '#16110D', '#EFE3CF'],
       ar: {
         name: 'دار نجد', kicker: 'نشر ومكتبات · 2024', lede: 'دار نشر تُعيد طباعة التراث النجدي بمعايير اليوم.',
@@ -135,7 +135,7 @@
       }
     },
     'sadu': {
-      art: './assets/art/sadu.svg',
+      art: 'sadu',
       palette: ['#16110D', '#F2A377', '#17A08F', '#EFE3CF', '#0F6E63'],
       ar: {
         name: 'سدو', kicker: 'أزياء · 2024', lede: 'علامة أزياء تنسج خطوط السدو في قصّات حديثة.',
@@ -157,7 +157,7 @@
       }
     },
     'qidr': {
-      art: './assets/art/qidr.svg',
+      art: 'qidr',
       palette: ['#F2A377', '#F8C6A6', '#0F6E63', '#16110D', '#EFE3CF'],
       ar: {
         name: 'قِدر', kicker: 'مطاعم · 2023', lede: 'مطبخ سعودي حديث، بلغة بصرية دافئة وواضحة.',
@@ -179,7 +179,7 @@
       }
     },
     'mirqab': {
-      art: './assets/art/mirqab.svg',
+      art: 'mirqab',
       palette: ['#EFE3CF', '#0F6E63', '#17A08F', '#F2A377', '#16110D'],
       ar: {
         name: 'مرقاب', kicker: 'سياحة · 2025', lede: 'منصة تُخطّط الرحلات في مرتفعات عسير.',
@@ -201,7 +201,7 @@
       }
     },
     'luban': {
-      art: './assets/art/luban.svg',
+      art: 'luban',
       palette: ['#0A4A43', '#F2A377', '#EFE3CF', '#16110D', '#0F6E63'],
       ar: {
         name: 'لُبان', kicker: 'عطور · 2023', lede: 'عطر من راتنج اللبان، بتغليف يشبه قطعة أثرية.',
@@ -223,7 +223,7 @@
       }
     },
     'majlis': {
-      art: './assets/art/majlis.svg',
+      art: 'majlis',
       palette: ['#FBF6EE', '#0F6E63', '#F2A377', '#16170D', '#EFE3CF'],
       ar: {
         name: 'مَجلس', kicker: 'مساحات عمل · 2025', lede: 'مساحة عمل مشتركة في الرياض، بهوية هادئة وواضحة.',
@@ -254,7 +254,12 @@
     if (!modal || !currentCase) return;
     var c = CASES[currentCase]; if (!c) return;
     var t = c[lang] || c.ar;
-    document.getElementById('modalImg').src = c.art;
+    var base = './assets/photos/' + c.art;
+    var avif = document.getElementById('modalAvif');
+    var webp = document.getElementById('modalWebp');
+    if (avif) avif.srcset = base + '-1200.avif';
+    if (webp) webp.srcset = base + '-1200.webp';
+    document.getElementById('modalImg').src = base + '-1200.webp';
     document.getElementById('modalImg').alt = t.name;
     document.getElementById('modalKicker').textContent = t.kicker;
     document.getElementById('modalTitle').textContent = t.name;

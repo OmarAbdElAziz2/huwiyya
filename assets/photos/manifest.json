@@ -1,0 +1,30 @@
+{
+  "licence": "Unsplash License — free for commercial and non-commercial use, no permission needed, attribution appreciated (https://unsplash.com/license)",
+  "downloaded": "2026-12-18",
+  "images": [
+    {"file": "dar-najd", "project": "دار نجد", "alt_ar": "قرية طينية قديمة بأبراجها وأسطحها الترابية وسط واحة نخيل",
+     "source": "https://unsplash.com/photos/ancient-kasbah-village-in-a-desert-landscape-XqRlRQj41Ec",
+     "cdn": "https://images.unsplash.com/photo-1760727752323-7023aca96d34",
+     "photographer": "mathieu gauzy", "profile": "https://unsplash.com/@gozstudio", "licence": "Unsplash License"},
+    {"file": "sadu", "project": "سدو", "alt_ar": "رجل بثوب أبيض وغترة منقوشة يقف على كثبان رملية",
+     "source": "https://unsplash.com/photos/person-in-traditional-clothing-on-dunes-4knETagiyfw",
+     "cdn": "https://images.unsplash.com/photo-1792058579087-2f493566680e",
+     "photographer": "Emmanuel Black", "profile": "https://unsplash.com/@emmanuelblack", "licence": "Unsplash License"},
+    {"file": "qidr", "project": "قِدر", "alt_ar": "صبّ القهوة العربية من دلة معدنية في فنجان على صينية خشبية",
+     "source": "https://unsplash.com/photos/pouring-coffee-from-a-traditional-jug-into-a-cup-v-NdnkoKEQs",
+     "cdn": "https://images.unsplash.com/photo-1774529233247-d3f34ed11994",
+     "photographer": "Amanuel Kebede", "profile": "https://unsplash.com/@amanuelet", "licence": "Unsplash License"},
+    {"file": "mirqab", "project": "مرقاب", "alt_ar": "قوس صخري طبيعي يطل على جبال صحراوية وقت الغروب",
+     "source": "https://unsplash.com/photos/rock-arch-framing-desert-mountains-under-a-blue-sky-tlstiEIJxLY",
+     "cdn": "https://images.unsplash.com/photo-1772289935544-e5e6cf99adc9",
+     "photographer": "NIR HIMI", "profile": "https://unsplash.com/@nirhimi", "licence": "Unsplash License"},
+    {"file": "luban", "project": "لُبان", "alt_ar": "بخور يتصاعد دخانه من مبخرتين على خلفية داكنة",
+     "source": "https://unsplash.com/photos/two-incense-cones-smoldering-on-dark-background-e9BC76KvwiA",
+     "cdn": "https://images.unsplash.com/photo-1762541115443-d83816da748c",
+     "photographer": "Anya Chernykh", "profile": "https://unsplash.com/@anyachernykh", "licence": "Unsplash License"},
+    {"file": "majlis", "project": "مَجلس", "alt_ar": "مدخل مشرب بزخارف هندسية وسجاد أحمر ومقاعد أرضية",
+     "source": "https://unsplash.com/photos/ornate-entrance-with-rugs-and-seating-areas-for-seating-4zquhwLnBpw",
+     "cdn": "https://images.unsplash.com/photo-1763811939095-09bd3e83ba0d",
+     "photographer": "rishi", "profile": "https://unsplash.com/@beingabstrac", "licence": "Unsplash License"}
+  ]
+}
