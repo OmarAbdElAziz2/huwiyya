@@ -107,6 +107,8 @@ export async function createStage(canvas, opts) {
   let t0 = performance.now();
   let frames = 0;
   let frameMs = 0;
+  /* frame guard: if the real cadence stays slow, drop to DPR 1.0 once */
+  let lastFrame = 0, guardFrames = 0, guardSum = 0, guardChecks = 0;
 
   function resize() {
     const r = canvas.getBoundingClientRect();
@@ -140,12 +142,34 @@ export async function createStage(canvas, opts) {
     renderer.render(scene, camera);
     frameMs += performance.now() - start;
     frames++;
+
+    if (guardChecks < 4 && lastFrame) {
+      guardSum += now - lastFrame;
+      guardFrames++;
+      if (guardFrames >= 90) {
+        const avg = guardSum / guardFrames;
+        guardChecks++;
+        guardFrames = 0;
+        guardSum = 0;
+        /* the first window is warm-up (texture upload, shader compile) */
+        if (guardChecks >= 2 && avg > 22 && renderer.getPixelRatio() > 1) {
+          guardChecks = 4;
+          renderer.setPixelRatio(1);
+          resize();
+          window.__huwiyyaStageGuard = { avgMs: Math.round(avg * 10) / 10, dpr: 1, at: Math.round(now) };
+        } else {
+          window.__huwiyyaStageGuardSample = Math.round(avg * 10) / 10;
+        }
+      }
+    }
+    lastFrame = now;
     raf = requestAnimationFrame(tick);
   }
 
   function start() {
     if (running) return;
     running = true;
+    lastFrame = 0; guardFrames = 0; guardSum = 0;
     t0 = performance.now() - 1000;
     raf = requestAnimationFrame(tick);
   }
