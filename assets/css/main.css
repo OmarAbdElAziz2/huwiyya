@@ -115,7 +115,7 @@ section[id],div[id="top"]{scroll-margin-block-start:calc(var(--nav-h) + 18px)}
 
 /* ---------- 3D stage ---------- */
 .stage{position:relative;perspective:1200px;perspective-origin:50% 46%;aspect-ratio:1/1.06;width:100%;max-width:600px;margin-inline:auto}
-.stage__inner{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease)}
+.stage__inner{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .layer{position:absolute;transform-style:preserve-3d;will-change:transform}
 .layer--back{inset:10% 12% 8%;transform:translateZ(-170px)}
 .layer--back img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 60px rgba(10,74,67,.22))}
@@ -126,6 +126,9 @@ section[id],div[id="top"]{scroll-margin-block-start:calc(var(--nav-h) + 18px)}
 .layer--word span{font-family:var(--f-display);font-weight:700;font-size:clamp(3rem,9vw,6.4rem);line-height:.8;
   color:transparent;-webkit-text-stroke:1.5px rgba(22,17,13,.34)}
 .layer--card{overflow:hidden;border-radius:3px;box-shadow:0 24px 60px rgba(22,17,13,.22);background:var(--sand)}
+@keyframes cardFloatA{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes cardFloatB{0%,100%{translate:0 0}50%{translate:0 6px}}
+@media (prefers-reduced-motion:no-preference){.layer--cardA{animation:cardFloatA 7.4s ease-in-out infinite}.layer--cardB{animation:cardFloatB 8.2s ease-in-out -1.9s infinite}}
 .layer--card picture{display:block;width:100%;height:100%}
 .layer--card img{width:100%;height:100%;object-fit:cover}
 .layer--cardA{width:47%;aspect-ratio:4/5;inset-block-end:2%;inset-inline-start:0;transform:translateZ(70px) rotateY(-13deg) rotateZ(-4deg)}
@@ -319,7 +322,7 @@ html:not(.js) .reveal{opacity:1;transform:none}
   .hero__grid{display:flex;flex-direction:column;gap:0}
   .stage{order:-1}
   .stage{margin-block:0 clamp(24px,6vw,34px);max-width:min(100%,320px);aspect-ratio:1/1}
-  .stage__inner{transform:none!important}
+  .stage__inner{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
   .layer--word{display:none}
   .layer--back{display:none}
   .layer--sun{width:40%;inset-block-start:3%;inset-inline-start:auto;inset-inline-end:5%;transform:none}
@@ -359,5 +362,5 @@ html:not(.js) .reveal{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .reveal{opacity:1;transform:none}
-  .stage__inner{transform:none}
+  .stage__inner{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 }

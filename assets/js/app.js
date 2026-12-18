@@ -84,106 +84,65 @@
     reveals.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------------- hero stage (three.js, deferred) ----------------
-   * The poster (the CSS collage underneath) paints in the first frame. The
-   * scene module is imported only when the stage is near the viewport, paused
-   * when it leaves, and skipped entirely for reduced motion, low-memory
-   * devices or a browser without WebGL. */
+  /* ---------------- hero stage (CSS parallax, no WebGL) ----------------
+   * The same two cards and sun disc as the poster, moved with CSS 3D only:
+   * pointer input sets a target angle, a rAF loop lerps toward it so the
+   * motion has the same damping the WebGL version had, and the cards float on
+   * their own CSS keyframes. No canvas, no module, nothing to compile. */
   var stage = document.getElementById('stage');
-  var stageCanvas = document.getElementById('stageCanvas');
-  var stageCtrl = null, stageLoading = false, stageDead = false;
+  var stageInner = document.getElementById('stageInner');
+  var stageRaf = null, stageVisible = true;
+  var sTx = 0, sTy = 0, sCx = 0, sCy = 0, sT0 = performance.now();
 
-  function lowPower() {
-    var dm = navigator.deviceMemory;
-    var cores = navigator.hardwareConcurrency;
-    return (typeof dm === 'number' && dm <= 1) || (typeof cores === 'number' && cores <= 2);
-  }
-  function lightDevice() {
-    var dm = navigator.deviceMemory;
-    return typeof dm === 'number' && dm <= 2;
-  }
-  /* ?stage=on forces the scene (useful for verification), ?stage=off kills it */
-  var stageFlag = (location.search.match(/[?&]stage=(on|off)/) || [])[1];
-  function hasWebGL() {
-    try {
-      var c = document.createElement('canvas');
-      return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
-    } catch (e) { return false; }
-  }
-  /* The import is held back until the page has finished loading AND the
-   * browser is idle, so three.js never competes with the first paint or with
-   * the hero images. Intersection only decides whether we need the scene at
-   * all; it does not start the download on its own. */
-  var stageArmed = false;
+  if (stage && stageInner && !reduce) {
+    var ampX = window.innerWidth < 700 ? 5 : 9;
+    var ampY = window.innerWidth < 700 ? 4 : 7;
 
-  function armStage() {
-    if (stageArmed) return;
-    stageArmed = true;
-    if (stageVisible) loadStage();
-  }
-
-  function scheduleArm() {
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(armStage, { timeout: 2000 });
-    } else {
-      setTimeout(armStage, 200);
+    function stageLoop(now) {
+      sCx += (sTx - sCx) * 0.06;
+      sCy += (sTy - sCy) * 0.06;
+      var t = (now - sT0) / 1000;
+      var ry = sCx * ampX + Math.sin(t * 0.35) * 1.3;
+      var rx = -sCy * ampY + Math.cos(t * 0.28) * 0.8;
+      stageInner.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+      stageInner.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+      stageRaf = stageVisible ? requestAnimationFrame(stageLoop) : null;
     }
-  }
-
-  function loadStage() {
-    if (stageLoading || stageDead || !stageCanvas || !stageArmed) return;
-    stageLoading = true;
-    import('./stage3d.js').then(function (m) {
-      return m.createStage(stageCanvas, { low: lightDevice() });
-    }).then(function (ctrl) {
-      stageCtrl = ctrl;
-      stageCanvas.classList.add('is-ready');
-      stage.classList.add('is-3d');
-      if (stageVisible) ctrl.start();
-      window.__huwiyyaStage = ctrl;
-    }).catch(function () {
-      stageDead = true;
-      if (stageCanvas) stageCanvas.classList.remove('is-ready');
-    });
-  }
-
-  var stageVisible = false;
-  var stageAllowed = stageFlag === 'on' || (stageFlag !== 'off' && !reduce && !lowPower());
-  if (stage && stageCanvas && stageAllowed && hasWebGL()) {
-    if (document.readyState === 'complete') {
-      scheduleArm();
-    } else {
-      window.addEventListener('load', scheduleArm, { once: true });
+    function stageStart() {
+      if (!stageRaf) stageRaf = requestAnimationFrame(stageLoop);
     }
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          stageVisible = e.isIntersecting;
-          if (e.isIntersecting) {
-            loadStage();
-            if (stageCtrl) stageCtrl.start();
-          } else if (stageCtrl) {
-            stageCtrl.stop();
-          }
-        });
-      }, { rootMargin: '300px 0px' }).observe(stage);
-    } else {
-      loadStage();
+    function stageStop() {
+      if (stageRaf) cancelAnimationFrame(stageRaf);
+      stageRaf = null;
     }
 
     window.addEventListener('pointermove', function (e) {
-      if (!stageCtrl || !stageVisible) return;
       var r = stage.getBoundingClientRect();
-      stageCtrl.setPointer((e.clientX - (r.left + r.width / 2)) / r.width, (e.clientY - (r.top + r.height / 2)) / r.height);
+      sTx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / r.width));
+      sTy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / r.height));
     }, { passive: true });
 
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          stageVisible = en.isIntersecting;
+          if (en.isIntersecting) stageStart(); else stageStop();
+        });
+      }, { rootMargin: '120px 0px' }).observe(stage);
+    }
+
     document.addEventListener('visibilitychange', function () {
-      if (!stageCtrl) return;
-      if (document.hidden) stageCtrl.stop();
-      else if (stageVisible) stageCtrl.start();
+      if (document.hidden) stageStop(); else if (stageVisible) stageStart();
     });
+
+    window.addEventListener('resize', function () {
+      ampX = window.innerWidth < 700 ? 5 : 9;
+      ampY = window.innerWidth < 700 ? 4 : 7;
+    }, { passive: true });
+
+    stageStart();
   }
+
 
   /* ---------------- case modal ---------------- */
   var CASES = {
