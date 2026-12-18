@@ -389,16 +389,28 @@
         company: (form.company.value || '').trim(),
         locale: lang
       };
-      var bad = false;
+      /* one message per failure, naming the field that is actually wrong */
+      var MSG = {
+        name: { ar: 'اكتب اسمك من فضلك.', en: 'Write your name, please.' },
+        emailEmpty: { ar: 'اكتب بريدك الإلكتروني.', en: 'Write your email address.' },
+        emailBad: { ar: 'البريد الإلكتروني غير صحيح — راجع الصيغة.', en: 'That email address does not look right.' },
+        message: { ar: 'اكتب رسالة قصيرة عن المشروع.', en: 'Write a short message about the project.' }
+      };
+      function say(key) { setStatus(MSG[key][lang] || MSG[key].ar, 'err'); }
+
+      var firstBad = null;
       ['name', 'email', 'message'].forEach(function (k) {
         var field = form[k].closest('.field');
         var ok = data[k].length > 0;
         if (k === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data[k]);
         if (field) field.classList.toggle('is-bad', !ok);
-        if (!ok) bad = true;
+        if (!ok && !firstBad) firstBad = k;
       });
-      if (bad) {
-        setStatus(lang === 'en' ? 'Check the name, the email and the message.' : 'راجع الاسم والبريد والرسالة.', 'err');
+      if (firstBad) {
+        if (firstBad === 'email') say(data.email.length ? 'emailBad' : 'emailEmpty');
+        else say(firstBad);
+        var focusEl = form[firstBad];
+        if (focusEl && focusEl.focus) focusEl.focus();
         return;
       }
       if (data.company) return; /* honeypot */
