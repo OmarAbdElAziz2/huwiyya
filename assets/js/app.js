@@ -110,8 +110,28 @@
       return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
     } catch (e) { return false; }
   }
+  /* The import is held back until the page has finished loading AND the
+   * browser is idle, so three.js never competes with the first paint or with
+   * the hero images. Intersection only decides whether we need the scene at
+   * all; it does not start the download on its own. */
+  var stageArmed = false;
+
+  function armStage() {
+    if (stageArmed) return;
+    stageArmed = true;
+    if (stageVisible) loadStage();
+  }
+
+  function scheduleArm() {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(armStage, { timeout: 2000 });
+    } else {
+      setTimeout(armStage, 200);
+    }
+  }
+
   function loadStage() {
-    if (stageLoading || stageDead || !stageCanvas) return;
+    if (stageLoading || stageDead || !stageCanvas || !stageArmed) return;
     stageLoading = true;
     import('./stage3d.js').then(function (m) {
       return m.createStage(stageCanvas, { low: lightDevice() });
@@ -119,7 +139,6 @@
       stageCtrl = ctrl;
       stageCanvas.classList.add('is-ready');
       stage.classList.add('is-3d');
-      ctrl.start();
       if (stageVisible) ctrl.start();
       window.__huwiyyaStage = ctrl;
     }).catch(function () {
@@ -131,6 +150,12 @@
   var stageVisible = false;
   var stageAllowed = stageFlag === 'on' || (stageFlag !== 'off' && !reduce && !lowPower());
   if (stage && stageCanvas && stageAllowed && hasWebGL()) {
+    if (document.readyState === 'complete') {
+      scheduleArm();
+    } else {
+      window.addEventListener('load', scheduleArm, { once: true });
+    }
+
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
