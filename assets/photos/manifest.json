@@ -1,5 +1,5 @@
 {
-  "licence": "Mixed, all free for commercial use with attribution: CC BY 3.0 pl (Wikimedia Commons) and the Unsplash License. Attribution is rendered in the site footer and in CREDITS.md.",
+  "licence": "Mixed, all free for commercial use with attribution: CC BY 2.0 (Wikimedia Commons) and the Unsplash License. Attribution is rendered in the site footer and in CREDITS.md.",
   "downloaded": "2026-12-18",
   "images": [
     {
@@ -15,8 +15,8 @@
     },
     {
       "file": "sadu",
-      "project": "سدو",
-      "alt_ar": "رجل بثوب أبيض وغترة منقوشة يقف على كثبان رملية",
+      "project": "ثوب",
+      "alt_ar": "رجل بثوب أبيض وغترة منقوشة وحزام جلدي يقف على كثبان رملية",
       "source": "https://unsplash.com/photos/person-in-traditional-clothing-on-dunes-4knETagiyfw",
       "cdn": "https://images.unsplash.com/photo-1792058579087-2f493566680e",
       "photographer": "Emmanuel Black",
@@ -25,7 +25,7 @@
     },
     {
       "file": "qidr",
-      "project": "قِدر",
+      "project": "دِلّة",
       "alt_ar": "صبّ القهوة العربية من دلة معدنية في فنجان على صينية خشبية",
       "source": "https://unsplash.com/photos/pouring-coffee-from-a-traditional-jug-into-a-cup-v-NdnkoKEQs",
       "cdn": "https://images.unsplash.com/photo-1774529233247-d3f34ed11994",

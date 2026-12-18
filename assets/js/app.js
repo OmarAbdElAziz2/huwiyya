@@ -174,21 +174,21 @@
       art: 'dar-najd',
       palette: ['#0F6E63', '#0A4A43', '#F2A377', '#16110D', '#EFE3CF'],
       ar: {
-        name: 'دار نجد', kicker: 'نشر ومكتبات · 2024', lede: 'دار نشر تُعيد طباعة التراث النجدي بمعايير اليوم.',
-        facts: [['القطاع', 'نشر'], ['السنة', '2024'], ['الخدمات', 'هوية، موقع، مطبوعات']],
+        name: 'دار نجد', kicker: 'نشر · اتجاه هوية وموقع ومطبوعات', lede: 'دار نشر تُعيد طباعة التراث النجدي بمعايير اليوم. اتجاه بصري مبني على أبواب الطين ومثلثات الجبل.',
+        facts: [['القطاع', 'نشر'], ['المخرَج', 'هوية، موقع، مطبوعات']],
         blocks: [
-          ['الفكرة', 'الدار تنشر نصوصًا قديمة عن نجد. أردنا هوية تبدو كأنها وُلدت من الأرشيف نفسه، لا من موضة تصميم. بدأنا من أبواب الطين ومثلثات الجبل.'],
-          ['التنفيذ', 'شعار من مثلث مفتوح، ونظام شبكي مستخرج من نسب الأبواب النجدية، وخط عربي ثقيل للعناوين. الموقع يستخدم الصور بالأبيض والأسود مع لون واحد فقط: الطين.'],
-          ['الأثر', 'ثلاث سلاسل بيعت بالكامل في أول شهرين، ووصلت الدار إلى 14 متجرًا بعد أن كانت في متجر واحد.']
+          ['الفكرة', 'الدار تنشر نصوصًا قديمة عن نجد. أردنا اتجاهًا يبدو كأنه وُلد من الأرشيف نفسه لا من موضة تصميم: أبواب الطين، ومثلثات الجبل، ولون واحد.'],
+          ['التنفيذ', 'شعار من مثلث مفتوح، وشبكة مستخرجة من نسب الأبواب النجدية، وخط عربي ثقيل للعناوين، وصور بالأبيض والأسود مع لون الطين وحده.'],
+          ['الصورة', 'جدار طيني وأقواس مثلثة في حي طريف بالدرعية: المرجع البصري الذي بُني عليه الاتجاه. تصوير xiquinhosilva، رخصة CC BY 2.0، عبر ويكيميديا كومنز.']
         ]
       },
       en: {
-        name: 'Dar Najd', kicker: 'Publishing · 2024', lede: 'A publishing house reprinting Najdi heritage to today\'s standards.',
-        facts: [['Sector', 'Publishing'], ['Year', '2024'], ['Services', 'Identity, site, print']],
+        name: 'Dar Najd', kicker: 'Publishing · direction for identity, site, print', lede: 'A publishing house reprinting Najdi heritage to today\'s standards. A direction built from clay doors and the triangles of the escarpment.',
+        facts: [['Sector', 'Publishing'], ['Deliverables', 'Identity, site, print']],
         blocks: [
-          ['The idea', 'The house publishes old texts about Najd. We wanted an identity that looked born from the archive itself, not from a design trend. We started with clay doors and the triangles of the escarpment.'],
-          ['The build', 'A logo from an open triangle, a grid taken from the proportions of Najdi doors, and a heavy Arabic face for headlines. The site runs black-and-white photography with a single colour: clay.'],
-          ['The result', 'Three series sold out in the first two months, and the house went from one shop to fourteen.']
+          ['The idea', 'The house publishes old texts about Najd. We wanted a direction that looked born from the archive itself rather than from a design trend: clay doors, the triangles of the escarpment, one colour.'],
+          ['The build', 'A mark from an open triangle, a grid taken from the proportions of Najdi doors, a heavy Arabic face for headlines, and black-and-white photography with clay as the only colour.'],
+          ['The photograph', 'Mud-brick walls and triangular parapets at At-Turaif in Diriyah: the visual reference the direction was built on. Photograph by xiquinhosilva, CC BY 2.0, via Wikimedia Commons.']
         ]
       }
     },
@@ -196,21 +196,21 @@
       art: 'sadu',
       palette: ['#16110D', '#F2A377', '#17A08F', '#EFE3CF', '#0F6E63'],
       ar: {
-        name: 'سدو', kicker: 'أزياء · 2024', lede: 'علامة أزياء تنسج خطوط السدو في قصّات حديثة.',
-        facts: [['القطاع', 'أزياء'], ['السنة', '2024'], ['الخدمات', 'هوية، تغليف، اتجاه فني']],
+        name: 'ثوب', kicker: 'أزياء رجالية · اتجاه هوية وتغليف', lede: 'علامة أزياء رجالية سعودية. اتجاهها من خطوط الغترة وقطع الثوب نفسه.',
+        facts: [['القطاع', 'أزياء رجالية'], ['المخرَج', 'هوية، تغليف']],
         blocks: [
-          ['الفكرة', 'السدو نسيج نسائي سعودي بخطوط صارمة. أخذنا الإيقاع نفسه — خط، فراغ، خط — وحوّلناه إلى نظام طباعة على الملابس والتغليف.'],
-          ['التنفيذ', 'هوية بلونين فقط، وتغليف من ورق معاد تدويره بطباعة بارزة. الخطوط تُعاد بنفس النسب على كل منتج، من الوسم إلى الكيس.'],
-          ['الأثر', 'المجموعة الأولى نُفدت في أسبوعين، والعلامة دخلت أسبوع الموضة في الرياض كضيف.']
+          ['الفكرة', 'الغترة نسيج بخطوط صارمة، والثوب قطعة واحدة نظيفة. أخذنا الخط والفراغ وحوّلناهما إلى نظام طباعة يمشي على الوسم والكيس والعلبة.'],
+          ['التنفيذ', 'هوية بلونين فقط، وتغليف ورق معاد تدويره بطباعة بارزة، ونفس النسب تُعاد على كل منتج من الوسم إلى الكيس.'],
+          ['الصورة', 'رجل بثوب أبيض وغترة منقوشة وحزام جلدي على الكثبان: مرجع للّباس واللون، لا صورة لعمل مُنجز. تصوير Emmanuel Black، Unsplash.']
         ]
       },
       en: {
-        name: 'Sadu', kicker: 'Fashion · 2024', lede: 'A fashion label weaving Sadu lines into modern cuts.',
-        facts: [['Sector', 'Fashion'], ['Year', '2024'], ['Services', 'Identity, packaging, art direction']],
+        name: 'Thawb', kicker: 'Menswear · direction for identity and packaging', lede: 'A Saudi menswear label. Its direction comes from the lines of the shemagh and the cut of the thawb itself.',
+        facts: [['Sector', 'Menswear'], ['Deliverables', 'Identity, packaging']],
         blocks: [
-          ['The idea', 'Sadu is a Saudi women\'s weaving with strict lines. We took its rhythm — line, gap, line — and turned it into a print system for clothes and packaging.'],
-          ['The build', 'A two-colour identity, recycled paper packaging with letterpress, and the same proportions repeated from the label to the bag.'],
-          ['The result', 'The first collection sold out in two weeks, and the label showed at Riyadh Fashion Week as a guest.']
+          ['The idea', 'The shemagh is a textile of strict lines; the thawb is one clean piece. We took the line and the gap and turned them into a print system that runs from the label to the bag.'],
+          ['The build', 'A two-colour identity, recycled paper packaging with letterpress, and the same proportions repeated on every piece.'],
+          ['The photograph', 'A man in a white thawb, patterned shemagh and leather belt on the dunes: a reference for the dress and the colour, not a photograph of finished work. By Emmanuel Black, Unsplash.']
         ]
       }
     },
@@ -218,21 +218,21 @@
       art: 'qidr',
       palette: ['#F2A377', '#F8C6A6', '#0F6E63', '#16110D', '#EFE3CF'],
       ar: {
-        name: 'قِدر', kicker: 'مطاعم · 2023', lede: 'مطبخ سعودي حديث، بلغة بصرية دافئة وواضحة.',
-        facts: [['القطاع', 'مطاعم'], ['السنة', '2023'], ['الخدمات', 'هوية، قوائم، موقع']],
+        name: 'دِلّة', kicker: 'قهوة ومقاهي · اتجاه هوية وقوائم وتغليف', lede: 'مقهى سعودي يقدّم القهوة على طريقتها القديمة. اتجاه بصري من الدلة والفنجان.',
+        facts: [['القطاع', 'قهوة ومقاهي'], ['المخرَج', 'هوية، قوائم، تغليف']],
         blocks: [
-          ['الفكرة', 'قِدر اسمه من أداة الطبخ نفسها. أردنا هوية تقول «بيت» من دون أن تبدو قديمة: دائرة الشمس، والدلة، واللون الطيني.'],
-          ['التنفيذ', 'شعار مبني على الدلة، وقوائم من ورقة واحدة، وتغليف للطلبات الخارجية بلون واحد قوي يُعرف من بعيد.'],
-          ['الأثر', 'طلبات التوصيل تضاعفت في ستة أشهر، وافتُتح فرع ثانٍ في الرياض.']
+          ['الفكرة', 'الدلة أداة الضيافة نفسها. أردنا اتجاهًا يقول «بيت» من دون أن يبدو قديمًا: دائرة الشمس، وعنق الدلة، ولون الطين.'],
+          ['التنفيذ', 'شعار مبني على عنق الدلة، وقائمة من ورقة واحدة، وتغليف طلبات بلون واحد قوي يُعرف من بعيد.'],
+          ['الصورة', 'صبّ القهوة من دلة معدنية في فنجان على صينية خشبية: مرجع للأداة واللون. تصوير Amanuel Kebede، Unsplash.']
         ]
       },
       en: {
-        name: 'Qidr', kicker: 'Restaurants · 2023', lede: 'Modern Saudi cooking, in a warm and clear visual language.',
-        facts: [['Sector', 'Restaurants'], ['Year', '2023'], ['Services', 'Identity, menus, site']],
+        name: 'Dallah', kicker: 'Coffee · direction for identity, menus, packaging', lede: 'A Saudi coffee house serving coffee the old way. A direction taken from the dallah and the cup.',
+        facts: [['Sector', 'Coffee'], ['Deliverables', 'Identity, menus, packaging']],
         blocks: [
-          ['The idea', 'Qidr is named after the cooking pot itself. We wanted an identity that says home without looking old: the sun disc, the dallah, and the colour of clay.'],
-          ['The build', 'A logo built from the dallah, one-sheet menus, and takeaway packaging in a single strong colour you can spot across the street.'],
-          ['The result', 'Delivery orders doubled in six months, and a second branch opened in Riyadh.']
+          ['The idea', 'The dallah is hospitality itself. We wanted a direction that says home without looking old: the sun disc, the neck of the dallah, the colour of clay.'],
+          ['The build', 'A mark built from the dallah neck, a one-sheet menu, and takeaway packaging in a single strong colour you can spot across the street.'],
+          ['The photograph', 'Coffee poured from a metal dallah into a cup on a wooden tray: a reference for the object and the colour. By Amanuel Kebede, Unsplash.']
         ]
       }
     },
@@ -240,21 +240,21 @@
       art: 'mirqab',
       palette: ['#EFE3CF', '#0F6E63', '#17A08F', '#F2A377', '#16110D'],
       ar: {
-        name: 'مرقاب', kicker: 'سياحة · 2025', lede: 'منصة تُخطّط الرحلات في مرتفعات عسير.',
-        facts: [['القطاع', 'سياحة'], ['السنة', '2025'], ['الخدمات', 'منتج رقمي، هوية، موقع']],
+        name: 'مرقاب', kicker: 'سياحة · اتجاه منتج رقمي وهوية', lede: 'منصة لتخطيط الرحلات في مرتفعات عسير. اتجاهها من خطوط الكنتور.',
+        facts: [['القطاع', 'سياحة'], ['المخرَج', 'منتج رقمي، هوية']],
         blocks: [
-          ['الفكرة', 'مرقاب اسم قديم لمن يراقب الأفق. حوّلناه إلى خطوط كنتورية: خريطة تُرسم أمامك كلما نزلت في الصفحة.'],
-          ['التنفيذ', 'نظام بصري من خطوط كنتور، وخط عربي واضح على الشاشات الصغيرة، وواجهة تُظهر المسار والارتفاع والطقس في شاشة واحدة.'],
-          ['الأثر', '7,400 مستخدم في أول موسم، ونسبة إكمال الحجز 38% — ضعف متوسط القطاع.']
+          ['الفكرة', 'مرقاب اسم قديم لمن يراقب الأفق. حوّلناه إلى خطوط كنتور: خريطة تُرسم أمامك كلما نزلت في الصفحة.'],
+          ['التنفيذ', 'نظام بصري من خطوط الكنتور، وخط عربي واضح على الشاشات الصغيرة، وشاشة واحدة تجمع المسار والارتفاع والطقس.'],
+          ['الصورة', 'قوس صخري طبيعي يطل على جبال صحراوية: مرجع للمشهد لا صورة لعمل مُنجز. تصوير NIR HIMI، Unsplash.']
         ]
       },
       en: {
-        name: 'Mirqab', kicker: 'Travel · 2025', lede: 'A platform for planning trips in the Asir highlands.',
-        facts: [['Sector', 'Travel'], ['Year', '2025'], ['Services', 'Digital product, identity, site']],
+        name: 'Mirqab', kicker: 'Travel · direction for a digital product and identity', lede: 'A platform for planning trips in the Asir highlands. Its direction comes from contour lines.',
+        facts: [['Sector', 'Travel'], ['Deliverables', 'Digital product, identity']],
         blocks: [
           ['The idea', 'Mirqab is an old word for the place you watch the horizon from. We turned it into contour lines: a map that draws itself as you scroll.'],
           ['The build', 'A visual system of contour lines, an Arabic face that stays legible on small screens, and one screen that holds the route, the altitude and the weather.'],
-          ['The result', '7,400 users in the first season, with a 38% booking completion rate — twice the sector average.']
+          ['The photograph', 'A natural rock arch framing desert mountains: a reference for the view, not a photograph of finished work. By NIR HIMI, Unsplash.']
         ]
       }
     },
@@ -262,21 +262,21 @@
       art: 'luban',
       palette: ['#0A4A43', '#F2A377', '#EFE3CF', '#16110D', '#0F6E63'],
       ar: {
-        name: 'لُبان', kicker: 'عطور · 2023', lede: 'عطر من راتنج اللبان، بتغليف يشبه قطعة أثرية.',
-        facts: [['القطاع', 'عطور'], ['السنة', '2023'], ['الخدمات', 'هوية، تغليف، متجر']],
+        name: 'لُبان', kicker: 'عطور · اتجاه هوية وتغليف ومتجر', lede: 'عطر من راتنج اللبان، وتغليف يشبه قطعة أثرية.',
+        facts: [['القطاع', 'عطور'], ['المخرَج', 'هوية، تغليف، متجر']],
         blocks: [
-          ['الفكرة', 'اللبان يُحرق في المجالس السعودية. أردنا عطرًا يحمل رائحة المكان، وتغليفًا يُشبه ما تجده في موقع أثري: حجر، لا بلاستيك.'],
+          ['الفكرة', 'اللبان يُحرق في المجالس السعودية. أردنا عطرًا يحمل رائحة المكان، وتغليفًا يشبه ما تجده في موقع أثري: حجر، لا بلاستيك.'],
           ['التنفيذ', 'زجاجة بلون الأخضر العميق، غطاء من الحجر، وشبكة نجوم ثمانية محفورة على العلبة. الشعار بلا زخرفة إضافية.'],
-          ['الأثر', 'الدفعة الأولى 1,200 عبوة، نُفدت في 11 يومًا.']
+          ['الصورة', 'بخور يتصاعد دخانه من مبخرتين على خلفية داكنة: مرجع للمادة والضوء. تصوير Anya Chernykh، Unsplash.']
         ]
       },
       en: {
-        name: 'Luban', kicker: 'Fragrance · 2023', lede: 'A fragrance from frankincense resin, packaged like an artefact.',
-        facts: [['Sector', 'Fragrance'], ['Year', '2023'], ['Services', 'Identity, packaging, store']],
+        name: 'Luban', kicker: 'Fragrance · direction for identity, packaging, store', lede: 'A fragrance from frankincense resin, packaged like an artefact.',
+        facts: [['Sector', 'Fragrance'], ['Deliverables', 'Identity, packaging, store']],
         blocks: [
           ['The idea', 'Frankincense is burned in Saudi sitting rooms. We wanted a scent that carries the place, and packaging that feels like something found at a dig: stone, not plastic.'],
           ['The build', 'A deep green bottle, a stone cap, and an eight-point star grid debossed on the box. The mark carries no extra ornament.'],
-          ['The result', 'The first run of 1,200 bottles sold out in 11 days.']
+          ['The photograph', 'Incense cones smoking on a dark ground: a reference for the material and the light. By Anya Chernykh, Unsplash.']
         ]
       }
     },
@@ -284,21 +284,21 @@
       art: 'majlis',
       palette: ['#FBF6EE', '#0F6E63', '#F2A377', '#16170D', '#EFE3CF'],
       ar: {
-        name: 'مَجلس', kicker: 'مساحات عمل · 2025', lede: 'مساحة عمل مشتركة في الرياض، بهوية هادئة وواضحة.',
-        facts: [['القطاع', 'مساحات عمل'], ['السنة', '2025'], ['الخدمات', 'هوية، لافتات، موقع']],
+        name: 'مَجلس', kicker: 'ضيافة · اتجاه هوية ولافتات وموقع', lede: 'مساحة ضيافة في الرياض. اتجاهها من شبكة بلاط المجلس.',
+        facts: [['القطاع', 'ضيافة'], ['المخرَج', 'هوية، لافتات، موقع']],
         blocks: [
-          ['الفكرة', 'المجلس مكان للجلوس والحديث. أردنا هوية تشبه الأرضية: شبكة واضحة، بلا ضجيج.'],
-          ['التنفيذ', 'نظام شبكي مستخرج من بلاط المجلس، لافتات بخط واحد، وموقع يحجز المكتب في ثلاث خطوات.'],
-          ['الأثر', 'إشغال 82% في الشهر الثالث، وثلاثة مواقع جديدة تحت التوقيع.']
+          ['الفكرة', 'المجلس مكان للجلوس والحديث. أردنا اتجاهًا يشبه الأرضية: شبكة واضحة، بلا ضجيج.'],
+          ['التنفيذ', 'نظام شبكي مستخرج من بلاط المجلس، ولافتات بخط واحد، وصفحة حجز في ثلاث خطوات.'],
+          ['الصورة', 'مدخل بزخارف هندسية وسجاد أحمر ومقاعد مذهّبة: مرجع للضوء واللون. تصوير rishi، Unsplash.']
         ]
       },
       en: {
-        name: 'Majlis', kicker: 'Workspace · 2025', lede: 'A coworking space in Riyadh, with a calm and clear identity.',
-        facts: [['Sector', 'Workspace'], ['Year', '2025'], ['Services', 'Identity, signage, site']],
+        name: 'Majlis', kicker: 'Hospitality · direction for identity, signage, site', lede: 'A hospitality space in Riyadh. Its direction comes from the grid of majlis tilework.',
+        facts: [['Sector', 'Hospitality'], ['Deliverables', 'Identity, signage, site']],
         blocks: [
-          ['The idea', 'A majlis is a place to sit and talk. We wanted an identity that behaves like the floor: a clear grid, no noise.'],
-          ['The build', 'A grid taken from majlis tilework, signage in a single face, and a site that books a desk in three steps.'],
-          ['The result', '82% occupancy in the third month, with three more sites under signature.']
+          ['The idea', 'A majlis is a place to sit and talk. We wanted a direction that looks like the floor: a clear grid, no noise.'],
+          ['The build', 'A grid system taken from majlis tilework, signage in a single face, and a booking page in three steps.'],
+          ['The photograph', 'An entrance with geometric ornament, red rugs and gilded seating: a reference for the light and the colour. By rishi, Unsplash.']
         ]
       }
     }
