@@ -84,30 +84,80 @@
     reveals.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------------- hero stage ---------------- */
+  /* ---------------- hero stage (three.js, deferred) ----------------
+   * The poster (the CSS collage underneath) paints in the first frame. The
+   * scene module is imported only when the stage is near the viewport, paused
+   * when it leaves, and skipped entirely for reduced motion, low-memory
+   * devices or a browser without WebGL. */
   var stage = document.getElementById('stage');
-  var stageInner = document.getElementById('stageInner');
-  if (stage && stageInner && !reduce) {
-    var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
-    var fine = window.matchMedia('(pointer:fine)').matches;
-    function loop() {
-      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
-      stageInner.style.setProperty('--ry', cx.toFixed(2) + 'deg');
-      stageInner.style.setProperty('--rx', (-cy).toFixed(2) + 'deg');
-      if (Math.abs(tx - cx) > 0.01 || Math.abs(ty - cy) > 0.01) raf = requestAnimationFrame(loop); else raf = null;
+  var stageCanvas = document.getElementById('stageCanvas');
+  var stageCtrl = null, stageLoading = false, stageDead = false;
+
+  function lowPower() {
+    var dm = navigator.deviceMemory;
+    var cores = navigator.hardwareConcurrency;
+    return (typeof dm === 'number' && dm <= 1) || (typeof cores === 'number' && cores <= 2);
+  }
+  function lightDevice() {
+    var dm = navigator.deviceMemory;
+    return typeof dm === 'number' && dm <= 2;
+  }
+  /* ?stage=on forces the scene (useful for verification), ?stage=off kills it */
+  var stageFlag = (location.search.match(/[?&]stage=(on|off)/) || [])[1];
+  function hasWebGL() {
+    try {
+      var c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
+    } catch (e) { return false; }
+  }
+  function loadStage() {
+    if (stageLoading || stageDead || !stageCanvas) return;
+    stageLoading = true;
+    import('./stage3d.js').then(function (m) {
+      return m.createStage(stageCanvas, { low: lightDevice() });
+    }).then(function (ctrl) {
+      stageCtrl = ctrl;
+      stageCanvas.classList.add('is-ready');
+      stage.classList.add('is-3d');
+      ctrl.start();
+      if (stageVisible) ctrl.start();
+      window.__huwiyyaStage = ctrl;
+    }).catch(function () {
+      stageDead = true;
+      if (stageCanvas) stageCanvas.classList.remove('is-ready');
+    });
+  }
+
+  var stageVisible = false;
+  var stageAllowed = stageFlag === 'on' || (stageFlag !== 'off' && !reduce && !lowPower());
+  if (stage && stageCanvas && stageAllowed && hasWebGL()) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          stageVisible = e.isIntersecting;
+          if (e.isIntersecting) {
+            loadStage();
+            if (stageCtrl) stageCtrl.start();
+          } else if (stageCtrl) {
+            stageCtrl.stop();
+          }
+        });
+      }, { rootMargin: '300px 0px' }).observe(stage);
+    } else {
+      loadStage();
     }
-    function push(nx, ny) {
-      tx = nx * 9; ty = ny * 7;
-      if (!raf) raf = requestAnimationFrame(loop);
-    }
-    if (fine) {
-      window.addEventListener('pointermove', function (e) {
-        var r = stage.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
-        push((e.clientX - (r.left + r.width / 2)) / r.width, (e.clientY - (r.top + r.height / 2)) / r.height);
-      }, { passive: true });
-      stage.addEventListener('pointerleave', function () { push(0, 0); });
-    }
+
+    window.addEventListener('pointermove', function (e) {
+      if (!stageCtrl || !stageVisible) return;
+      var r = stage.getBoundingClientRect();
+      stageCtrl.setPointer((e.clientX - (r.left + r.width / 2)) / r.width, (e.clientY - (r.top + r.height / 2)) / r.height);
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', function () {
+      if (!stageCtrl) return;
+      if (document.hidden) stageCtrl.stop();
+      else if (stageVisible) stageCtrl.start();
+    });
   }
 
   /* ---------------- case modal ---------------- */
